@@ -1,0 +1,37 @@
+name: Relatorio Semanal
+
+on:
+  schedule:
+    - cron: "0 10 * * 1"   # Toda segunda 10:00 UTC = 07:00 BRT
+  workflow_dispatch:        # Permite rodar manualmente para testar
+
+jobs:
+  enviar-relatorio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Recriar credenciais do Firebase
+        env:
+          FIREBASE_CREDENTIALS: ${{ secrets.FIREBASE_CREDENTIALS }}
+        run: echo "$FIREBASE_CREDENTIALS" > casadarocafrangoassado-firebase-adminsdk-fbsvc-28905bc663.json
+
+      - name: Recriar config.py do Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          echo "TELEGRAM_BOT_TOKEN = \"$TELEGRAM_BOT_TOKEN\"" > config.py
+          echo "TELEGRAM_CHAT_ID = \"$TELEGRAM_CHAT_ID\"" >> config.py
+
+      - name: Executar relatorio
+        run: python buscar_dados.py
