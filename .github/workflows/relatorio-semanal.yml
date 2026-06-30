@@ -23,7 +23,7 @@ jobs:
       - name: Recriar credenciais do Firebase
         env:
           FIREBASE_CREDENTIALS: ${{ secrets.FIREBASE_CREDENTIALS }}
-        run: echo "$FIREBASE_CREDENTIALS" > casadarocafrangoassado-firebase-adminsdk-fbsvc-28905bc663.json
+        run: echo "$FIREBASE_CREDENTIALS" > 14144bghhgk5223.json
 
       - name: Recriar config.py do Telegram
         env:
